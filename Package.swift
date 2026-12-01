@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.4
 import PackageDescription
 
 let dependencies: [Target.Dependency] = [
@@ -13,16 +13,16 @@ let package = Package(
   platforms: [.macOS(.v15)],
   dependencies: [
     .package(
-      url: "https://github.com/apple/swift-algorithms.git", "1.2.1" ..< "1.3.0",
+      url: "https://github.com/apple/swift-algorithms.git", .upToNextMinor(from: "1.2.0"),
     ),
     .package(
-      url: "https://github.com/apple/swift-argument-parser.git", "1.6.2" ..< "1.7.0",
+      url: "https://github.com/apple/swift-argument-parser.git", .upToNextMinor(from: "1.8.0"),
     ),
     .package(
-      url: "https://github.com/apple/swift-collections.git", "1.3.0" ..< "1.4.0",
+      url: "https://github.com/apple/swift-collections.git", .upToNextMinor(from: "1.7.0"),
     ),
     .package(
-      url: "https://github.com/pointfreeco/swift-parsing", "0.14.1" ..< "0.15.0",
+      url: "https://github.com/pointfreeco/swift-parsing", .upToNextMinor(from: "0.15.3"),
     ),
     .package(path: "NewDayPlugin"),
   ],
