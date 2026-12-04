@@ -20,21 +20,19 @@ struct NewDay: CommandPlugin {
 
 extension NewDay {
   func writeFiles(_ day: String) throws {
-    try solution(day).write(
-      to: solutionFile(day),
-      atomically: true,
-      encoding: .utf8,
-    )
-    try tests(day).write(
-      to: testFile(day),
-      atomically: true,
-      encoding: .utf8,
-    )
-    try "".write(
-      to: dataFile(day),
-      atomically: true,
-      encoding: .utf8,
-    )
+    try writeIfAbsent(solution(day), to: solutionFile(day))
+    try writeIfAbsent(tests(day), to: testFile(day))
+    try writeIfAbsent("", to: dataFile(day))
+  }
+
+  /// Writes `contents` to `url` only if no file exists there yet.
+  func writeIfAbsent(_ contents: String, to url: URL) throws {
+    guard !FileManager.default.fileExists(atPath: url.absoluteURL.path) else {
+      print("Skipping \(url.relativeString): file already exists.")
+      return
+    }
+    try contents.write(to: url, atomically: true, encoding: .utf8)
+    print("Created \(url.relativeString)")
   }
 }
 
@@ -99,7 +97,6 @@ extension NewDay {
         @Test
         func `parser implementation`() {
           let day = Day\(number)(data: testInput)
-
         }
       }
 
@@ -116,7 +113,7 @@ extension NewDay {
         }
 
         @Test
-        func 'Part2 example`() async throws {
+        func `Part2 example`() async throws {
           await withKnownIssue {
             let result = try await day.part2()
             #expect(result == 10)
